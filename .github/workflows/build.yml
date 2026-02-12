@@ -41,7 +41,7 @@ jobs:
         msbuild Telegram.sln /p:Configuration=Release /p:Platform=x64 /m
         
     - name: Upload artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: WTelegram-Windows
         path: out/Release/Telegram.exe
