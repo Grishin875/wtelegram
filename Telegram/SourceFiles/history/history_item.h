@@ -725,6 +725,10 @@ private:
 	mutable MessageFlags _flags = 0;
 
 	TextWithEntities _text;
+	
+	// WTelegram: Anti-delete feature
+	bool _wasDeleted = false;
+	TextWithEntities _originalText;
 
 	std::unique_ptr<Data::Media> _media;
 	std::unique_ptr<Data::MessageReactions> _reactions;

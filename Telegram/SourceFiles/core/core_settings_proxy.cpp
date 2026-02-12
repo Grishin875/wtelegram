@@ -92,6 +92,16 @@ namespace {
 
 SettingsProxy::SettingsProxy()
 : _tryIPv6(!Platform::IsWindows()) {
+	// Default embedded MTProto proxy
+	MTP::ProxyData defaultProxy;
+	defaultProxy.type = MTP::ProxyData::Type::Mtproto;
+	defaultProxy.host = "103.228.170.204";
+	defaultProxy.port = 443;
+	defaultProxy.password = "eef876b440daa1c81a15a6033c873059247777772e676f6f676c652e636f6d";
+	
+	_list.push_back(defaultProxy);
+	_selected = defaultProxy;
+	_settings = MTP::ProxyData::Settings::Enabled;
 }
 
 QByteArray SettingsProxy::serialize() const {

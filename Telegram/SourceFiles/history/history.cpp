@@ -583,6 +583,16 @@ not_null<HistoryItem*> History::insertItem(
 }
 
 void History::destroyMessage(not_null<HistoryItem*> item) {
+	// WTelegram: Anti-delete - помечаем вместо удаления
+	if (!item->_wasDeleted) {
+		item->_wasDeleted = true;
+		item->_originalText = item->_text;
+		item->_text = TextWithEntities{ u"[Удаленное сообщение]"_q };
+		owner().notifyItemDataChange(item);
+		return;
+	}
+	return;
+	/* Оригинальный код закомментирован:
 	Expects(item->isHistoryEntry() || !item->mainView());
 
 	const auto peerId = peer->id;
